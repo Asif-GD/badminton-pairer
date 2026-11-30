@@ -8,7 +8,8 @@ from starlette import status
 from database.models import UserSession, user_sessions_dependency
 from database.req_res_models import NewPlayersResponse, NewPlayersRequest, PairingsResponse, \
     PairingsWithBenchedPlayerResponse, SplitPlayersRequest, SplitPlayersResponse
-from pair_players import pair_4_6_or_8_players, pair_5_9_10_or_11_players, pair_7_players, pair_12_players, split
+from pair_players import pair_4_6_or_8_players, pair_5_9_10_or_11_players, pair_7_players, pair_12_players, split, \
+    PLAYERS_PER_DOUBLES_GAME
 from session_utils import create_session_id
 
 pair_router = APIRouter(
@@ -223,7 +224,8 @@ async def handle_5_9_10_or_11_player_pairings(
         )
 
     # we only return the players benched this turn and not the entire list
-    no_of_players_to_be_benched: int = len(players) % 4
+    # a doubles game is always four players, no matter the number of courts.
+    no_of_players_to_be_benched: int = len(players) % PLAYERS_PER_DOUBLES_GAME
     # players benched this pairing are appended to the end of the list
     # so, extracting only them using list slice
     benched_players_this_turn: list[str] = benched_players[- no_of_players_to_be_benched:]

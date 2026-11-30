@@ -1,4 +1,7 @@
 import random
+from typing import Final
+
+PLAYERS_PER_DOUBLES_GAME: Final[int] = 4
 
 
 def generate_pairs(player_list: list[str]) -> dict[str, str]:
@@ -85,7 +88,8 @@ def pair_5_9_10_or_11_players(player_list: list[str], benched_player_list: list[
         10 players -> 2 players are benched
         11 players -> 3 players are benched
     """
-    no_of_players_to_be_benched: int = len(player_list_copy) % 4
+    # a doubles game is always four players, no matter the number of courts.
+    no_of_players_to_be_benched: int = len(player_list_copy) % PLAYERS_PER_DOUBLES_GAME
 
     """
     - after every player has been benched at least once, the cycle starts over.
