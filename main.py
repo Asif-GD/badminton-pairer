@@ -1,5 +1,6 @@
+from collections.abc import AsyncGenerator, Mapping
 from contextlib import asynccontextmanager
-from typing import Mapping, Any
+from typing import Any
 
 from fastapi import FastAPI
 from pymongo import AsyncMongoClient
@@ -11,7 +12,7 @@ from routers.user import user_router
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     """
         The prerequisite setup before the app starts and/or cleanup after the app ends
     """
@@ -47,5 +48,5 @@ app.include_router(router=user_router)
 
 
 @app.get("/")
-async def root():
+async def root() -> dict[str, str]:
     return {"Hello World": "It works!"}
