@@ -20,7 +20,7 @@ MONGO_DB_URI: Final[str] = f"mongodb://{MONGO_DB_HOST}:{MONGO_DB_PORT}/{MONGO_DB
 
 """
 - the AsyncMongoClient will be called in the lifespan event stage in main.py.
-- if we initialize AsyncMongoClient() here, the connection is established during imports, 
+- if we initialize AsyncMongoClient() here, the connection is established during imports,
     and not when the app starts. We do not want that.
 """
 

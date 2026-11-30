@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 
     # setting 'session_id' as unique
     """
-        NOTE: MongoDB won't error or recreate the index 
+        NOTE: MongoDB won't error or recreate the index
             if it already exists with the same specification on every app restart.
     """
     user_sessions_collection: AsyncCollection[Mapping[str, Any]] = (

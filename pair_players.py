@@ -93,7 +93,7 @@ def pair_5_9_10_or_11_players(player_list: list[str], benched_player_list: list[
 
     """
     - after every player has been benched at least once, the cycle starts over.
-    - in case of 
+    - in case of
         5 players -> after 5th iteration
         9 players -> after 9th iteration
         10 players -> after 5th iteration
@@ -196,8 +196,8 @@ def pair_12_players(player_list: list[str]) -> dict[str, str]:
     :return: A dict() of players sorted into teams of two.
     """
     """
-    - NOTE: Although the core logic is the same as pair_4_6_or_8_players(), 
-        in the future the return response would change based on number of courts available. 
+    - NOTE: Although the core logic is the same as pair_4_6_or_8_players(),
+        in the future the return response would change based on number of courts available.
     - So, keeping it separate for now.
     """
     player_list_copy: list[str] = player_list.copy()

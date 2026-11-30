@@ -11,9 +11,9 @@ from database.database import db_dependency, USER_SESSIONS_COLLECTION
 
 # PyObjectId — bridges MongoDB's ObjectId and Pydantic/JSON's str
 """
-- MongoDB stores "_id" as a BSON ObjectId, and isn't JSON-serializable. 
-- `BeforeValidator(str)` runs str() on the incoming value BEFORE Pydantic validates it as a plain string. 
-- This means a raw Mongo doc can be unpacked directly into a model (e.g. Model(**doc)) 
+- MongoDB stores "_id" as a BSON ObjectId, and isn't JSON-serializable.
+- `BeforeValidator(str)` runs str() on the incoming value BEFORE Pydantic validates it as a plain string.
+- This means a raw Mongo doc can be unpacked directly into a model (e.g. Model(**doc))
     with no manual reshaping step required.
 """
 PyObjectId = Annotated[str, BeforeValidator(str)]
@@ -49,7 +49,7 @@ class UserSession(BaseModel):
 
     """
         - better to use 'default_factory=list' and not use '[]' at class level;
-        - because there is a possibility that a '[]' will become a single shared mutable object, 
+        - because there is a possibility that a '[]' will become a single shared mutable object,
         - reused across all instance of this class;
         - a default_factory avoids that by creating a fresh empty list per instance.
     """
