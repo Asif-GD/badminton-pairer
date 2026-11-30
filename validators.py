@@ -68,9 +68,9 @@ def validate_player_name(name: str) -> str:
         )
 
     # in case user entered john_doe -> John_Doe, alex -> Alex
-    name: str = '_'.join(part.capitalize() for part in name.split('_'))
+    capitalized_name: str = '_'.join(part.capitalize() for part in name.split('_'))
 
-    return name
+    return capitalized_name
 
 
 def normalize_and_check_duplicates(players: list[str]) -> list[str]:
